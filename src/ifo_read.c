@@ -766,7 +766,7 @@ void ifoFree_TT(ifo_handle_t *ifofile){
   }
 }
 
-DVDREAD_API void ifoFree_PGC_GI(ifo_handle_t *ifofile) {
+void ifoFree_PGC_GI(ifo_handle_t *ifofile) {
   if(!ifofile || !ifofile->pgc_gi)
     return;
 
@@ -780,7 +780,7 @@ DVDREAD_API void ifoFree_PGC_GI(ifo_handle_t *ifofile) {
   ifofile->pgc_gi= NULL;
 }
 
-DVDREAD_API void ifoFree_UD_PGCIT(ifo_handle_t *ifofile) {
+void ifoFree_UD_PGCIT(ifo_handle_t *ifofile) {
   for ( int j = 0; j < ifofile->ud_pgcit->total_nr_of_programs ; j++ ) {
     if(ifofile->ud_pgcit->m_c_gi[j].c_epi_n > 0)
       free(ifofile->ud_pgcit->m_c_gi[j].m_c_epi);
