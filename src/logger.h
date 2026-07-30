@@ -21,7 +21,7 @@
 
 #include "dvdread/attributes.h"
 
-DVDREAD_API void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
                  dvd_logger_level_t level, const char *fmt, ... );
 
 #define LOG(ctx, level, ...) \
