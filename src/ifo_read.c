@@ -1274,21 +1274,16 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
 
     if(!DVDReadBytes(ifop->file, index->atsi_track_timestamp_rows,
                      nr_tracks * sizeof(atsi_track_timestamp_t))) {
-      free(index->atsi_track_timestamp_rows);
       goto fail_audio;
     }
 
     if(!DVDFileSeek_(ifop->file, (atsi_title_table->atsi_index_rows + i)->offset_record_table
                      + index->start_sector_pointers_table + DVD_BLOCK_LEN)) {
-      free(index->atsi_track_timestamp_rows);
-      free(index->atsi_track_pointer_rows);
       goto fail_audio;
     }
 
     if(!DVDReadBytes(ifop->file, index->atsi_track_pointer_rows,
                      nr_pointer_records * sizeof(atsi_track_pointer_t))) {
-      free(index->atsi_track_timestamp_rows);
-      free(index->atsi_track_pointer_rows);
       goto fail_audio;
     }
     
@@ -1316,7 +1311,9 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
   return 1;
 
   fail_audio:
-      for (int j = 0; j < i; j++){
+      /* also free the partially loaded entry i; unallocated members of the
+       * calloc'd table are NULL */
+      for (int j = 0; j <= i; j++){
         free((atsi_title_table->atsi_title_row_tables + j)->atsi_track_pointer_rows);
         free((atsi_title_table->atsi_title_row_tables + j)->atsi_track_timestamp_rows);
         free((atsi_title_table->atsi_title_row_tables + j)->ats_pg_asv_pbi_srp);
