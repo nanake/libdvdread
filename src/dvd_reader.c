@@ -29,6 +29,11 @@
 #include <limits.h>         /* PATH_MAX */
 #include <ctype.h>          /* isalpha */
 
+#include <config.h>
+#ifdef HAVE_SYS_PARAM_H
+#   include <sys/param.h>   /* PATH_MAX */
+#endif
+
 #if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__bsdi__) || defined(__APPLE__)
 # define SYS_BSD 1
 #endif
