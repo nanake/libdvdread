@@ -28,7 +28,6 @@
 #include "dvdread/bitreader.h"
 
 int dvdread_getbits_init(getbits_state_t *state, const uint8_t *start) {
-  if ((state == NULL) || (start == NULL)) return 0;
   state->start = start;
   state->bit_position = 0;
   state->byte_position = 0;
