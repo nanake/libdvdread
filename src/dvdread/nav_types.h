@@ -61,6 +61,7 @@ typedef struct {
   dvd_time_t e_eltm;        /**< Cell elapsed time */
   char vobu_isrc[32];
 } ATTRIBUTE_PACKED pci_gi_t;
+#define PGI_GI_DATA_SIZE 60U
 
 /**
  * Non Seamless Angle Information
@@ -68,6 +69,7 @@ typedef struct {
 typedef struct {
   uint32_t nsml_agl_dsta[9];  /**< address of destination vobu in AGL_C#n */
 } ATTRIBUTE_PACKED nsml_agli_t;
+#define NSML_AGLI_DATA_SIZE 36U
 
 /**
  * Highlight General Information
@@ -98,6 +100,7 @@ typedef struct {
   uint8_t fosl_btnn;   /**< forcedly selected button  (low 6 bits) */
   uint8_t foac_btnn;   /**< forcedly activated button (low 6 bits) */
 } ATTRIBUTE_PACKED hl_gi_t;
+#define HL_GI_DATA_SIZE 22U
 
 
 /**
@@ -111,6 +114,7 @@ typedef struct {
 typedef struct {
   uint32_t btn_coli[3][2];  /**< [button color number-1][select:0/action:1] */
 } ATTRIBUTE_PACKED btn_colit_t;
+#define BTN_COLIT_DATA_SIZE 24U
 
 /* btni_t, hli_t and pci_t are not read as packed structures but bit by bit
  * in navRead_PCI(), they must not be packed */
@@ -188,6 +192,7 @@ typedef struct {
   uint8_t  vobu_c_idn;      /**< Cell Id number that this VOBU is part of */
   dvd_time_t c_eltm;        /**< Cell elapsed time */
 } ATTRIBUTE_PACKED dsi_gi_t;
+#define DSI_GI_DATA_SIZE 32U
 
 /**
  * Seamless Playback Information
@@ -206,6 +211,7 @@ typedef struct {
     uint32_t gap_len2;
   } vob_a[8];
 } ATTRIBUTE_PACKED sml_pbi_t;
+#define SML_PBI_DATA_SIZE 148U
 
 /**
  * Seamless Angle Information for one angle
@@ -214,6 +220,7 @@ typedef struct {
   uint32_t address; /**< offset to next ILVU, high bit is before/after */
   uint16_t size;    /**< byte size of the ILVU pointed to by address */
 } ATTRIBUTE_PACKED sml_agl_data_t;
+#define SML_AGL_DATA_SIZE 6U
 
 /**
  * Seamless Angle Information
@@ -221,6 +228,7 @@ typedef struct {
 typedef struct {
   sml_agl_data_t data[9];
 } ATTRIBUTE_PACKED sml_agli_t;
+#define SML_AGLI_DATA_SIZE 54U
 
 /**
  * VOBU Search Information
@@ -233,6 +241,7 @@ typedef struct {
   uint32_t bwda[19];   /**< Backwards, time */
   uint32_t prev_video;
 } ATTRIBUTE_PACKED vobu_sri_t;
+#define VOBU_SRI_DATA_SIZE 168U
 
 #define SRI_END_OF_CELL 0x3fffffff
 
@@ -243,6 +252,7 @@ typedef struct {
   uint16_t a_synca[8];   /**< offset to first audio packet for this VOBU */
   uint32_t sp_synca[32]; /**< offset to first subpicture packet */
 } ATTRIBUTE_PACKED synci_t;
+#define SYNCI_DATA_SIZE 144U
 
 /**
  * DSI packet
@@ -255,6 +265,7 @@ typedef struct {
   synci_t    synci;
   uint8_t    zero1[471];
 } ATTRIBUTE_PACKED dsi_t;
+#define DSI_DATA_SIZE 1017U
 
 
 #if PRAGMA_PACK
