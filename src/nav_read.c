@@ -43,20 +43,20 @@
 #define CHECK_NAV_STRUCT_SIZE(strt, size) \
   static_assert(sizeof(strt) == size, STRINGIFY_NAME(strt) " not " STRINGIFY_NAME(size) " bytes")
 
-CHECK_NAV_STRUCT_SIZE(pci_gi_t,       60);
-CHECK_NAV_STRUCT_SIZE(nsml_agli_t,    36);
-CHECK_NAV_STRUCT_SIZE(hl_gi_t,        22);
-CHECK_NAV_STRUCT_SIZE(btn_colit_t,    24);
+CHECK_NAV_STRUCT_SIZE(pci_gi_t,       PGI_GI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(nsml_agli_t,    NSML_AGLI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(hl_gi_t,        HL_GI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(btn_colit_t,    BTN_COLIT_DATA_SIZE);
 CHECK_NAV_STRUCT_SIZE(btni_t,         20);
 CHECK_NAV_STRUCT_SIZE(hli_t,         768);
 CHECK_NAV_STRUCT_SIZE(pci_t,        1056);
-CHECK_NAV_STRUCT_SIZE(dsi_gi_t,       32);
-CHECK_NAV_STRUCT_SIZE(sml_pbi_t,     148);
-CHECK_NAV_STRUCT_SIZE(sml_agl_data_t,  6);
-CHECK_NAV_STRUCT_SIZE(sml_agli_t,     54);
-CHECK_NAV_STRUCT_SIZE(vobu_sri_t,    168);
-CHECK_NAV_STRUCT_SIZE(synci_t,       144);
-CHECK_NAV_STRUCT_SIZE(dsi_t,        1017);
+CHECK_NAV_STRUCT_SIZE(dsi_gi_t,       DSI_GI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(sml_pbi_t,      SML_PBI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(sml_agl_data_t, SML_AGL_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(sml_agli_t,     SML_AGLI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(vobu_sri_t,     VOBU_SRI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(synci_t,        SYNCI_DATA_SIZE);
+CHECK_NAV_STRUCT_SIZE(dsi_t,          DSI_DATA_SIZE);
 
 #define CHECK_VALUE(arg)\
   if(!(arg)) {\
