@@ -33,7 +33,13 @@ typedef struct {
   uint32_t bit_position;
 } getbits_state_t;
 
-DVDREAD_API int dvdread_getbits_init(getbits_state_t *state, const uint8_t *start);
+#if (defined(__GNUC__) || defined(__clang__)) && !defined(__COVERITY__)
+# define DVD_BIT_INIT_NONNULL  __attribute__((nonnull (1, 2)))
+#else
+# define DVD_BIT_INIT_NONNULL
+#endif
+
+DVDREAD_API int dvdread_getbits_init(getbits_state_t *state, const uint8_t *start) DVD_BIT_INIT_NONNULL;
 DVDREAD_API uint32_t dvdread_getbits(getbits_state_t *state, uint32_t number_of_bits);
 
 #if defined(__GNUC__) && !defined(__COVERITY__)
