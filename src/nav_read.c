@@ -70,7 +70,8 @@ static void read_hli(hli_t *hli, getbits_state_t *state);
 void navRead_PCI(pci_t *pci, unsigned char *buffer) {
   int32_t i;
   getbits_state_t state;
-  if (!getbits_init(&state, buffer)) abort(); /* Passed NULL pointers */
+  if (buffer == NULL) abort(); /* Passed NULL pointers */
+  getbits_init(&state, buffer);
 
   /* pci_t is no longer packed, so it now has padding bytes that the field by
    * field parsing below never writes; clear them to keep the whole structure
@@ -134,7 +135,8 @@ void navRead_PCI(pci_t *pci, unsigned char *buffer) {
 /* the still picture NAV packet, substream 0x02, has no PCI general information */
 void navRead_ASV_PCI(pci_t *pci, unsigned char *buffer) {
   getbits_state_t state;
-  if (!getbits_init(&state, buffer)) abort();
+  if (buffer == NULL) abort(); /* Passed NULL pointers */
+  getbits_init(&state, buffer);
   memset(pci, 0, sizeof(*pci));
   read_hli(&pci->hli, &state);
 }
@@ -257,7 +259,8 @@ static void read_hli(hli_t *hli, getbits_state_t *state) {
 void navRead_DSI(dsi_t *dsi, unsigned char *buffer) {
   int i;
   getbits_state_t state;
-  if (!getbits_init(&state, buffer)) abort(); /* Passed NULL pointers */
+  if (buffer == NULL) abort(); /* Passed NULL pointers */
+  getbits_init(&state, buffer);
 
   /* dsi dsi gi */
   dsi->dsi_gi.nv_pck_scr = getbits(&state, 32 );
