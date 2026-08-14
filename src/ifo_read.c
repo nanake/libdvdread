@@ -1265,6 +1265,13 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
     int nr_tracks=index->nr_tracks;
     int nr_pointer_records = index->nr_pointer_records;
 
+    if(nr_tracks == 0 || nr_pointer_records == 0
+       || index->start_sector_pointers_table
+          != ATSI_TITLE_ROW_TABLE_SIZE + nr_tracks * ATSI_TRACK_TIMESTAMP_SIZE) {
+      Log0(ifop->ctx, "Audio title %d does not use the common record layout", i + 1);
+      goto fail_audio;
+    }
+
     index->atsi_track_timestamp_rows = calloc(nr_tracks, sizeof(atsi_track_timestamp_t));
     if(!index->atsi_track_timestamp_rows)
       goto fail_audio;
@@ -1299,11 +1306,6 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
       B2N_32(index->atsi_track_pointer_rows[j].start_sector);
       B2N_32(index->atsi_track_pointer_rows[j].end_sector);
     }
-
-    /* Sanity Check */
-    CHECK_VALUE( index->start_sector_pointers_table
-                 == ( ATSI_TITLE_ROW_TABLE_SIZE 
-                 + index->nr_tracks * ATSI_TRACK_TIMESTAMP_SIZE ) );
 
     if(index->ats_asv_pbit_sa)
       ifoRead_TT_stillpics(ifop, index, record_offset);
