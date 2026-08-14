@@ -150,6 +150,7 @@ typedef struct {
   unsigned int right            : 6;  /**< button index when pressing right */
   vm_cmd_t cmd;
 } btni_t;
+#define BTNI_DATA_SIZE 20U // packed: 18
 
 /**
  * Highlight Information
@@ -159,6 +160,7 @@ typedef struct {
   btn_colit_t btn_colit;
   btni_t      btnit[36];
 } hli_t;
+#define HLI_DATA_SIZE 768U // packed: 694
 
 /**
  * PCI packet
@@ -169,6 +171,7 @@ typedef struct {
   hli_t       hli;
   uint8_t     zero1[189];
 } pci_t;
+#define PCI_DATA_SIZE 1056U // packed: 979
 
 #if PRAGMA_PACK
 #pragma pack(push, 1)
