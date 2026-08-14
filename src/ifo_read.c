@@ -1258,6 +1258,7 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
     if(!DVDReadBytes(ifop->file, index, ATSI_TITLE_ROW_TABLE_SIZE))
       goto fail_audio;
 
+    B2N_16(index->ats_pgit_sa);
     B2N_16(index->start_sector_pointers_table);
     B2N_16(index->ats_asv_pbit_sa);
     B2N_32(index->length_pts);
