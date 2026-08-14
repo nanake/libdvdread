@@ -1303,8 +1303,29 @@ int ifoRead_TT(ifo_handle_t *ifofile) {
     }
 
     for (int j = 0; j<nr_pointer_records; j++) {
-      B2N_32(index->atsi_track_pointer_rows[j].start_sector);
-      B2N_32(index->atsi_track_pointer_rows[j].end_sector);
+      atsi_track_pointer_t *cell = index->atsi_track_pointer_rows + j;
+
+      B2N_32(cell->start_sector);
+      B2N_32(cell->end_sector);
+
+      if(cell->end_sector < cell->start_sector) {
+        Log0(ifop->ctx, "Audio cell %d of title %d ends before it starts", j + 1, i + 1);
+        free(index->atsi_track_timestamp_rows);
+        free(index->atsi_track_pointer_rows);
+        goto fail_audio;
+      }
+
+      if(cell->cell_type > 2) {
+        Log0(ifop->ctx, "Unknown audio cell type 0x%02x in cell %d of title %d",
+             cell->cell_type, j + 1, i + 1);
+        free(index->atsi_track_timestamp_rows);
+        free(index->atsi_track_pointer_rows);
+        goto fail_audio;
+      }
+
+      if(cell->cell_type != 0)
+        Log1(ifop->ctx, "Audio cell %d of title %d has cell type 0x%02x",
+             j + 1, i + 1, cell->cell_type);
     }
 
     if(index->ats_asv_pbit_sa)
