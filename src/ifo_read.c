@@ -1143,6 +1143,8 @@ static void ifoRead_TT_stillpics(struct ifo_handle_private_s *ifop,
     return;
   }
 
+  base = nr_tracks * ATS_PG_ASV_PBI_SRP_SIZE;
+
   for(int j = 0; j < nr_tracks; j++) {
     uint8_t display_mode;
 
@@ -1154,6 +1156,26 @@ static void ifoRead_TT_stillpics(struct ifo_handle_private_s *ifop,
     ranges[j].dmod.timing = (display_mode >> 2) & 0x03;
     ranges[j].dmod.zero = display_mode >> 4;
 
+    if(ranges[j].dmod.order != 0 || ranges[j].dmod.zero != 0
+       || ranges[j].asvu_n == 0) {
+      Log0(ifop->ctx, "Unsupported still picture display mode 0x%02x for program %d",
+           display_mode, j + 1);
+      free(ranges);
+      return;
+    }
+
+    /* programs are allowed to share one range and pick their own records out
+     * of it by track number, so ranges may repeat or overlap */
+    if(ranges[j].start_value < base
+       || ranges[j].end_value < ranges[j].start_value
+       || (ranges[j].start_value - base) % ASV_DLIST_SIZE != 0
+       || (ranges[j].end_value - ranges[j].start_value + 1) % ASV_DLIST_SIZE != 0) {
+      Log0(ifop->ctx, "Still picture range %d of %d is not a valid record span",
+           j + 1, nr_tracks);
+      free(ranges);
+      return;
+    }
+
     if(ranges[j].end_value > max_end)
       max_end = ranges[j].end_value;
   }
@@ -1161,10 +1183,14 @@ static void ifoRead_TT_stillpics(struct ifo_handle_private_s *ifop,
 
   /* The still frame records follow the range table; end_values are byte
    * offsets into them, so the last referenced record bounds their count. */
-  base = nr_tracks * ATS_PG_ASV_PBI_SRP_SIZE;
   if(max_end < base)
     return;
   nr_frames = (max_end - base) / ASV_DLIST_SIZE + 1;
+
+  if(nr_frames > (int)ASV_MAX_NR) {
+    Log0(ifop->ctx, "Still picture table claims %d records", nr_frames);
+    return;
+  }
 
   frames = calloc(nr_frames, sizeof(asv_dlist_t));
   if(!frames)
