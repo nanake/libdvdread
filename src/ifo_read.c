@@ -1335,6 +1335,12 @@ int ifoRead_TIF(ifo_handle_t *ifofile, int table_nr) {
   if (!ifofile->amgi_mat)
     return 0;
 
+  /* ifoOpen() leaves the still video set attached, not the audio manager */
+  if(table_nr == 1 && ifofile->info_table_first_sector)
+    return 1;
+  if(table_nr == 2 && ifofile->info_table_second_sector)
+    return 1;
+
   uint32_t sector = table_nr == 1 ? ifofile->amgi_mat->att_srpt_sa
                                   : ifofile->amgi_mat->aott_srpt_sa;
   if (sector == 0 || sector > ifofile->amgi_mat->amgi_last_sector)
