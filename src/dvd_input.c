@@ -217,8 +217,9 @@ static int css_read(dvd_input_t dev, void *buffer, int blocks, int flags)
   if ((dev->stream_type == DVD_A || dev->stream_type == DVD_VR) &&
       dev->cpxm_ready)
     return DVDcpxm_read(dev->dvdcss, buffer, blocks, flags);
-  else
 #endif
+  if (dev->stream_type == DVD_A || dev->stream_type == DVD_VR)
+    flags &= ~DVDINPUT_READ_DECRYPT;
   return DVDcss_read(dev->dvdcss, buffer, blocks, flags);
 }
 
