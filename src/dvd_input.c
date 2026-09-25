@@ -387,8 +387,9 @@ static int file_read(dvd_input_t dev, void *buffer, int blocks,
     }
 
     if(ret == 0) {
-      /* Nothing more to read.  Return all of the whole blocks, if any.
-       * Adjust the file position back to the previous block boundary. */
+      /* Nothing more to read.  Return all of the whole blocks, if any,
+       * and a last partial block padded with zeros.
+       * Adjust the file position to the end of the returned blocks. */
       if(bytes % DVD_VIDEO_LB_LEN) {
         memset(((char*)buffer) + bytes, 0,
                DVD_VIDEO_LB_LEN - bytes % DVD_VIDEO_LB_LEN);

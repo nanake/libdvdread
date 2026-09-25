@@ -1270,7 +1270,7 @@ typedef struct {
 
 typedef struct {
   uint8_t  data1;
-  /* only 14 bits are used for size,
+  /* only 10 bits are used for size,
    * but use full 16 for easy access.  */
   uint16_t vobu_size;
 } ATTRIBUTE_PACKED vobu_info_t;
