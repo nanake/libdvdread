@@ -1700,8 +1700,10 @@ int ifoRead_PGC_GI(ifo_handle_t *ifofile) {
         free(pgc_gi->pgi[i].map.vobu_infos);
         goto fail3;
       }
-      for(int j = 0; j<pgc_gi->pgi[i].map.nr_of_vobu_info; j++)
+      for(int j = 0; j<pgc_gi->pgi[i].map.nr_of_vobu_info; j++) {
         B2N_16(pgc_gi->pgi[i].map.vobu_infos[j].vobu_size);
+        pgc_gi->pgi[i].map.vobu_infos[j].vobu_size &= 0x3ff;
+      }
 
     } else {
       pgc_gi->pgi[i].map.vobu_infos = NULL;
