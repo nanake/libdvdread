@@ -1222,14 +1222,14 @@ typedef struct {
   uint8_t  zero_226[30];
   /* 256 */
   uint32_t org_pgci_sa;    /* original program chain start address */
-  uint32_t org_pgci_ea;    /* end address for the org_pgci */
+  uint32_t s_avfit_sa;     /* still picture information table start address */
   uint8_t  unknown_264[3];
   cprm_info_t cprm_info;
   uint8_t  unknown_276[4];
   uint8_t  zero_280[24];
   /* 304 */
   uint32_t ud_pgcit_sa;     /* user defined program chain information table */
-  uint32_t info_308_sa;    /* ? start address */
+  uint32_t playlist_sa;    /* user made playlists start address */
   uint32_t info_312_sa;
   uint32_t info_316_sa;    /* ? start address */
   uint8_t  zero_320[32];

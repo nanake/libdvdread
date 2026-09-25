@@ -1497,8 +1497,8 @@ static int ifoRead_RTAV_VMGI(ifo_handle_t *ifofile) {
   B2N_32(ifofile->rtav_vmgi->vmgi_ea);
   B2N_32(ifofile->rtav_vmgi->org_pgci_sa);
   B2N_32(ifofile->rtav_vmgi->ud_pgcit_sa);
-  B2N_32(ifofile->rtav_vmgi->org_pgci_ea);
-  B2N_32(ifofile->rtav_vmgi->info_308_sa);
+  B2N_32(ifofile->rtav_vmgi->s_avfit_sa);
+  B2N_32(ifofile->rtav_vmgi->playlist_sa);
   B2N_32(ifofile->rtav_vmgi->info_312_sa);
   B2N_32(ifofile->rtav_vmgi->info_316_sa);
   B2N_32(ifofile->rtav_vmgi->txtdt_mg_sa);
