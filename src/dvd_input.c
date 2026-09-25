@@ -138,6 +138,10 @@ static dvd_input_t dvd_input_New(void *priv, dvd_logger_cb *logcb)
   return dev;
 }
 
+static int file_seek(dvd_input_t dev, int blocks);
+static int file_read(dvd_input_t dev, void *buffer, int blocks, int flags);
+static int file_close(dvd_input_t dev);
+
 /**
  * initialize and open a DVD (device or file or stream_cb)
  */
@@ -183,6 +187,8 @@ static dvd_input_t css_open(void *priv, dvd_logger_cb *logcb,
  */
 static int css_seek(dvd_input_t dev, int blocks)
 {
+  if(!dev->dvdcss)
+    return file_seek(dev, blocks);
   /* DVDINPUT_NOFLAGS should match the DVDCSS_NOFLAGS value. */
   return DVDcss_seek(dev->dvdcss, blocks, DVDINPUT_NOFLAGS);
 }
@@ -205,6 +211,8 @@ static int css_title(dvd_input_t dev, int block)
  */
 static int css_read(dvd_input_t dev, void *buffer, int blocks, int flags)
 {
+  if(!dev->dvdcss)
+    return file_read(dev, buffer, blocks, flags);
 #ifdef HAVE_DVDCSS_DVDCPXM_H
   if ((dev->stream_type == DVD_A || dev->stream_type == DVD_VR) &&
       dev->cpxm_ready)
@@ -220,6 +228,9 @@ static int css_read(dvd_input_t dev, void *buffer, int blocks, int flags)
 static int css_close(dvd_input_t dev)
 {
   int ret;
+
+  if(!dev->dvdcss)
+    return file_close(dev);
 
   ret = DVDcss_close(dev->dvdcss);
 
@@ -415,6 +426,12 @@ static int file_close(dvd_input_t dev)
   free(dev);
 
   return ret;
+}
+
+dvd_input_t dvdinput_open_file(void *priv, dvd_logger_cb *logcb,
+                               const char *target, dvd_reader_filesystem_h *fs)
+{
+  return file_open(priv, logcb, target, NULL, fs);
 }
 
 /**

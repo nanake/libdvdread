@@ -31,6 +31,8 @@
 #define DVDINPUT_READ_DECRYPT    (1 << 0)
 
 extern void        dvdinput_set_stream(dvd_input_t, dvd_type_t);
+dvd_input_t dvdinput_open_file(void *, dvd_logger_cb *, const char *,
+                               dvd_reader_filesystem_h *);
 /**
  * Setup function accessed by dvd_reader.c.  Returns 1 if there is CSS support.
  * Otherwise it fallsback to the internal dvdread implementation (without css support)
