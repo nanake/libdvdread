@@ -1980,7 +1980,8 @@ ssize_t DVDReadBytes( dvd_file_t *dvd_file, void *data, size_t byte_size )
   dvd_reader_t *ctx = dvd_file->ctx;
   dvd_reader_device_t *dvd = ctx->rd;
   unsigned char *secbuf_base, *secbuf;
-  unsigned int numsec, seek_sector, seek_byte;
+  unsigned int seek_sector, seek_byte;
+  size_t numsec;
   int ret;
 
   /* Check arguments. */
