@@ -336,6 +336,9 @@ DVDREAD_API ssize_t DVDFileSize( dvd_file_t * );
  * Get a unique 128 bit disc ID.
  * This is the MD5 sum of VIDEO_TS.IFO and the VTS_0?_0.IFO files
  * in title order (those that exist).
+ * An IFO file that exists but cannot be read is replaced by its BUP file,
+ * which is meant to hold the same bytes, provided both have the same size.
+ * If neither can be read, there is no ID.
  * If you need a 'text' representation of the id, print it as a
  * hexadecimal number, using lowercase letters, discid[0] first.
  * I.e. the same format as the command-line 'md5sum' program uses.
