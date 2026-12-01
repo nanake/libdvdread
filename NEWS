@@ -1,3 +1,37 @@
+libdvdread (8.0.0)
+ * The library soname was bumped, because of change in structures sizes
+ * dvdread_getbits() requires a constant bit count between 1 and 32
+
+
+libdvdread (7.1.2)
+ * Support hybrid DVD-Audio/Video discs whose audio title sets play a video
+   title set's VOBs, selecting CSS or CPPM decryption per file
+ * DVD-Audio improvements:
+     * Read the audio manager menu, text data language units and still picture NAV
+     * Decode the correct title table offsets and downmix table stride
+     * Fix IFO backup fallback and restrict DVD-Audio file requests to DVD-Audio discs
+ * UDF fixes:
+     * Fix failure for discs storing the file system descriptor at the end
+       of the disc (like images created by CDBurnerXP)
+     * Use the backup volume descriptor sequence when the main one is unusable
+     * Don't hide read errors and fix bogus error return values in lookup
+ * Allow reading a protected and an unprotected DVD at the same time
+ * Fix seeking beyond 2 GiB with the stream callbacks where off_t is 32-bit
+ * Fix a potential crash when libdvdcss is absent and opening DVD-Audio or DVD-VR
+ * Fix potential stack buffer overflows when composing paths from long directories
+ * Fix DVDDiscID returning success on invalid arguments
+ * Harden the IFO parsing against malformed sizes (OOB, unaligned reads, underflows)
+ * Fix leaks on the ifoRead_TT error paths
+ * Declare ifoFree_UD_PGCIT in the public header
+ * Rewrite the byte swapping helpers around the compiler builtins
+ * Improve the Windows builds: fix recent MSVC compilation, extend warning checks,
+   drop obsolete compatibility shims
+ * Fix the WebAssembly build and add it to CI
+ * Verify at build time that file offsets are 64-bit
+ * Document the number of bytes read by navRead_PCI/navRead_ASV_PCI/navRead_DSI
+ * Misc code cleanups and warning fixes
+
+
 libdvdread (7.1.1)
  * reduce the number of symbols exported to avoid conflicts when linking
  * improve CI coverage

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 project('libdvdread', 'c',
-    version: '7.1.1',
+    version: '8.0.0',
     meson_version: '>= 0.60.0',
     default_options: ['buildtype=debugoptimized',
                       'c_std=c11',
@@ -20,7 +20,7 @@ cdata = configuration_data()
 dvdread_inc_dirs = include_directories('.', 'src', 'src/dvdread')
 
 # The version number for the shared library
-dvdread_soname_version = '8.2.0'
+dvdread_soname_version = '9.0.0'
 
 dvdread_version = meson.project_version()
 dvdread_version_split = dvdread_version.split('.')
