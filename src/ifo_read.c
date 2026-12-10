@@ -1021,7 +1021,6 @@ static int ifoRead_SAMG(ifo_handle_t *ifofile) {
     B2N_32(index->start_sector_1);
     B2N_32(index->start_sector_2);
     B2N_32(index->end_sector);
-    CHECK_ZERO(index->zero_3);
   }
 
   return 1;

@@ -537,9 +537,10 @@ typedef struct {
   uint8_t  bit_depth;          /* quantization: 0 16-bit, 1 20-bit, 2 24-bit */
   uint8_t  sampling_rate;      /* 0 48 kHz, 8 44.1 kHz, +1 and +2 double it */
   uint8_t  channel_assignment; /* channel layout code, 0 to 20 */
-  /* some DVD's made with authoring software keep downmix coefficients here:
-   * bytes 4 to 15 then hold six left/right gain code pairs as in the
-   * ATSI_MAT tables */
+  /* the end of the attribute and the 18 byte down-mix coefficient table of the
+   * track, SAPP_DM_COEFT in the specification: bytes 4 to 15 hold six
+   * left/right gain code pairs as in the ATSI_MAT tables, and a track with no
+   * down-mix has zeros here */
   uint8_t  zero_3[20];
   uint32_t start_sector_1; /* first sector of the chapter, an absolute sector of the volume */
   uint32_t start_sector_2; /* the same sector repeated again */
