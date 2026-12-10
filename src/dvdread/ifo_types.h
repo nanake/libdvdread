@@ -1002,7 +1002,7 @@ typedef struct {
 typedef struct {
   uint8_t  asvu_n;      /* 1-based ASVU number holding this program's stills, several programs may share one */
   struct ATTRIBUTE_PACKED {
-    uint8_t order   : 2; /* 0 sequential, 1 random, 3 shuffle; only 0 seen */
+    uint8_t order   : 2; /* 0 sequential, 2 random, 3 shuffle, 1 is reserved */
     uint8_t timing  : 2; /* 0 timed slideshow, 1 user browsable */
     uint8_t zero    : 4;
   } dmod;
@@ -1014,9 +1014,11 @@ typedef struct {
 /**
  * One still picture. These records follow the entry table and run up to the
  * largest end_value in that table. asv_number starts again at 1 for each still
- * video unit. display_timing holds the picture's MPEG time in slideshow mode
- * and is 0 in browsable mode. In random and shuffle order asv_number is
- * reserved, and in browsable mode track_nr is.
+ * video unit. display_timing holds the picture's MPEG time in slideshow mode.
+ * In browsable mode the same four bytes hold two 16 bit durations in video
+ * frames, the maximum first and then the minimum, and 0 for both means the
+ * picture stays until the user moves on. In random and shuffle order
+ * asv_number is reserved, and in browsable mode track_nr is.
  */
 typedef struct {
   uint8_t  asv_number;     /* the still's number within its unit, restarting at 1 each unit */
@@ -1118,9 +1120,10 @@ typedef struct {
                                           (1 MPEG-2), b13-b12 TV system (0
                                           525/60, 1 625/50), b11-b10 aspect (0
                                           4:3, 3 16:9), b9-b8 display mode,
-                                          b5-b3 source resolution; the low bits
-                                          hold the sub-picture setup: 0x00 no
-                                          streams, 0x03 one, 0x05 two */
+                                          b5-b3 source resolution; b2-b0 say
+                                          which sub-pictures exist: 000 none,
+                                          011 4:3 only, 101 wide and letterbox,
+                                          110 wide and pan-scan, 111 all three */
   uint32_t      sp_plt[16];            /* sub-picture palette, 16 colours,
                                           0x00YYCrCb, default 0x00108080 */
   asvu_gi_t     asvu_gi[ASVU_GI_MAX_SIZE]; /* size determined by asvs_nr_of_asvus */

@@ -1156,8 +1156,8 @@ static void ifoRead_TT_stillpics(struct ifo_handle_private_s *ifop,
     ranges[j].dmod.timing = (display_mode >> 2) & 0x03;
     ranges[j].dmod.zero = display_mode >> 4;
 
-    if(ranges[j].dmod.order != 0 || ranges[j].dmod.zero != 0
-       || ranges[j].asvu_n == 0) {
+    if(ranges[j].dmod.order == 1 || ranges[j].dmod.timing > 1
+       || ranges[j].dmod.zero != 0 || ranges[j].asvu_n == 0) {
       Log0(ifop->ctx, "Unsupported still picture display mode 0x%02x for program %d",
            display_mode, j + 1);
       free(ranges);
