@@ -918,7 +918,7 @@ typedef struct {
   uint8_t       zero_1[12];
   uint32_t      atsi_last_sector; /* last sector of ATS_XX_0.IFO*/
   uint16_t      specification_version; /* always 0x0012 */
-  uint32_t      unknown_1;
+  uint32_t      reserved_34;      /* reserved */
   uint8_t       zero_2[90];
   uint32_t      atsi_last_byte; /* last byte of sector 0, not the end of the file */
   uint8_t       zero_3[60];
