@@ -551,7 +551,8 @@ typedef struct {
 typedef struct {
   char           samg_identifier[12];
   uint16_t       nr_chapters;
-  uint8_t        unknown_1;             /* 0, 2 and 3 seen, not the volume number */
+  uint8_t        content_type;          /* CNT_TY, b1 set when titles that are only video exist
+                                           b0 set when tracks exist that this table does not list */
   uint8_t        specification_version; /* 0x12, a few discs write zero */
   samg_chapter_t *samg_chapters;
 } ATTRIBUTE_PACKED samg_mat_t;
