@@ -550,7 +550,7 @@ typedef struct {
 
 typedef struct {
   char           samg_identifier[12];
-  uint16_t       nr_chapters;
+  uint16_t       nr_chapters;           /* number of simple audio play pointers, SAPP_Ns */
   uint8_t        content_type;          /* CNT_TY, b1 set when titles that are only video exist
                                            b0 set when tracks exist that this table does not list */
   uint8_t        specification_version; /* 0x12, a few discs write zero */
@@ -593,10 +593,10 @@ typedef struct {
  */
 typedef struct {
   char     amg_identifier[12];
-  uint32_t amg_start_sector;
+  uint32_t amg_start_sector; /* these bytes are AMG_EA, the end address of the AMG */
   uint8_t  zero_1[12];
-  uint32_t amgi_last_sector;
-  uint16_t specification_version;
+  uint32_t amgi_last_sector; /* AMGI_EA, the end address of the AMGI */
+  uint16_t specification_version; /* VERN, 0x12 is version 1.2 */
   uint8_t  zero_2[4];
   uint16_t amg_nr_of_volumes; /* bytes 38 to 45 are VLMS_ID, the volume set identifier */
   uint16_t amg_this_volume_nr;
@@ -610,10 +610,10 @@ typedef struct {
   uint8_t  zero_4[8];
   uint8_t  vmg_nr_of_title_sets;  /* Number of video titlesets in audio zone. */
   uint8_t  amg_nr_of_title_sets;  /* Number of audio titlesets in audio zone. */
-  char     provider_identifier[32];
+  char     provider_identifier[32]; /* PVR_ID, the provider unique ID */
   uint8_t  reserved_96[8]; /* reserved */
   uint8_t  zero_5[24];  
-  uint32_t amg_end_byte_address;
+  uint32_t amg_end_byte_address; /* AMGI_MAT_EA, the end address of this table */
   uint8_t  reserved_132[4]; /* reserved */
   uint8_t  zero_6[56];
   uint32_t amgm_vobs_sa;    /* start sector of the menu AMGM_VOBS; zero without a menu */
@@ -634,23 +634,25 @@ typedef struct {
  * aott_srpt_sa) will not. If there are no video tracks the tables will be
  * the same */
 
-/*this struct repeats for every audio or video track*/
+/* one ATT_SRP, repeats for every audio or video title */
 typedef struct {
-  uint8_t  type_and_rank; /*first nibble is type, second rank, from 1-9*/
-  uint8_t  nr_chapters_in_title;
+  uint8_t  type_and_rank; /* ATT_CAT, b7 set for an audio only title AOTT, other values reserved
+                             b6 RTN menu, whether the menu plays after the title ends
+                             b3-b0 title group number ATT_GRN from 1 to 9 */
+  uint8_t  nr_chapters_in_title; /* ATT_PG_Ns, number of programs in the title */
   uint8_t  nr_visible_chapters_in_vts_title; /* this will be zeros in an audio record */
   uint8_t  zero_1;
   uint32_t len_audio_zone_pts; /* this is MPEG time, Not DVD time */
 
-  uint8_t  group_property; /* in a video track, this is video titleset number, in audio its rank of group */
-  uint8_t  title_property; /* in video track this is title number , in audio track this is rank of title*/
+  uint8_t  group_property; /* ATSN, the audio title set number, or the video title set number for a video title */
+  uint8_t  title_property; /* ATS_TTN, the title number inside that title set */
   uint32_t ts_pointer_relative_sector; /* for ats or vts*/
 } ATTRIBUTE_PACKED track_info_t;
 #define TRACK_INFO_SIZE 14U
 
 typedef struct {
-  uint16_t     nr_of_titles;
-  uint16_t     last_byte_in_table;
+  uint16_t     nr_of_titles;       /* ATT_SRP_Ns, number of search pointers */
+  uint16_t     last_byte_in_table; /* ATT_SRPT_EA, end address of the table */
   track_info_t *tracks_info;
 } ATTRIBUTE_PACKED tracks_info_table_t;
 #define TRACKS_INFO_TABLE_SIZE 4U
