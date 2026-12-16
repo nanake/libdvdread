@@ -987,11 +987,11 @@ typedef struct {
                                      mix coefficient table applies (DM_COEFTN) */
   uint16_t rti_flags;             /* real time information flags, zero without RTI */
   uint8_t  track_number_in_title; /* the cell this program starts on, 1-based */
-  uint8_t  unknown_3;             /* always 0x00 */
+  uint8_t  reserved_5;            /* reserved */
   uint32_t first_pts_of_track;    /* start PTS of the program's first cell, not always a title-relative timeline */
   uint32_t length_pts_of_track;   /* length of the program in PTS, the programs sum to length_pts */
   uint32_t pause_pts_of_track;    /* pause after the program, MPEG PTS; only 0 seen */
-  uint8_t  cmi;                   /* copyright management information; only 0 seen */
+  uint8_t  cmi;                   /* reserved for copyright management information, only 0 seen */
   uint8_t  reserved_2;
 } ATTRIBUTE_PACKED atsi_track_timestamp_t;
 #define ATSI_TRACK_TIMESTAMP_SIZE 20U
