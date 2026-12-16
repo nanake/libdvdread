@@ -598,13 +598,13 @@ typedef struct {
   uint32_t amgi_last_sector;
   uint16_t specification_version;
   uint8_t  zero_2[4];
-  uint16_t amg_nr_of_volumes;
+  uint16_t amg_nr_of_volumes; /* bytes 38 to 45 are VLMS_ID, the volume set identifier */
   uint16_t amg_this_volume_nr;
   uint8_t  disc_side;
   uint8_t  zero_3[4];
   uint8_t  autoplay;        /* when zero the player shows the top menu once the
                                disc is in, otherwise it starts the first track */
-  uint32_t audio_sv_ifo_relative_p;
+  uint32_t audio_sv_ifo_relative_p; /* start of the still video set ASVS_SA, zero when the disc has none */
   uint16_t unknown_1; /* HGR_INF, the four digit key of the hidden group
                          one BCD digit per nibble, 0000 when the disc has no hidden group */
   uint8_t  zero_4[8];
@@ -932,8 +932,9 @@ typedef struct {
                                     this ATS (AOTT_AOBS_SA), or of the title
                                     VOBs within the linked video title set
                                     (VTSTT_VOBS_SA) when vts_sa is set */
-  uint32_t      vts_ptt_srpt;    /* may be zeros */
-  uint32_t      ats_pgci_ut;    /* sector */
+  uint32_t      vts_ptt_srpt;    /* reserved, keeps its DVD-Video name */
+  uint32_t      ats_pgci_ut;    /* ATS_PGCIT_SA, start sector of the ATS_PGCIT */
+  /* the pointers up to vts_vobu_admap are reserved and keep their DVD-Video names */
   uint32_t      vtsm_pgci_ut;    /* may be zeros */
   uint32_t      vts_tmapt;       /* sector */
   uint32_t      vtsm_c_adt;      /* sector */
@@ -998,9 +999,10 @@ typedef struct {
 
 /* this will come after all of the track timstamps, a set of 12byte sector pointer records. One for each track*/
 typedef struct {
-  uint8_t  cell_index;   /* 1-based, the first cell of a program is 0x01 */
-  uint8_t  cell_type;    /* 0x00 on every disc seen; the patent names still,
-                            silent and audio cells but gives them no numbers */
+  uint8_t  cell_index;   /* 1-based, the first cell of a program is 0x01
+                            zero for a silent cell */
+  uint8_t  cell_type;    /* b7-b6 component, 0 audio only, 1 audio with real time information, 2 silent
+                            b3-b0 usage, 1 is the spotlight part */
   uint16_t reserved;     /* always 0x0000 */
   uint32_t start_sector; /* first sector, relative to the first AOB file */
   uint32_t end_sector;   /* last sector of the cell, relative to the first AOB file */
