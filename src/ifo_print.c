@@ -635,12 +635,10 @@ static void ifoPrint_VTSI_MAT(vtsi_mat_t *vtsi_mat) {
 
 static void ifo_print_atsi_records(atsi_record_t *records){
   for (int i =0; i <8; i++){
-    printf("Encoding Format (0x00 for lcpm, 0x01 for mlp, 0x05 for dts: %.02x\n", records[i].encoding);
-    printf("audio_format uknown: %.02x\n", records[i].unknown1);
-    printf("audio_format bitrate: %.02x\n", records[i].bitrate);
+    printf("Audio coding mode (0x00 Linear PCM, 0x01 Packed PCM): %.02x\n", records[i].encoding);
+    printf("audio_format quantization: %.02x\n", records[i].bitrate);
     printf("audio_format sampling frequency: %.02x\n", records[i].sampling_frequency);
-    printf("audio_format number of channels: %.02x\n", records[i].nr_channels);
-    printf("audio_format unknown: %.02x\n", records[i].unknown2);
+    printf("audio_format channel assignment: %.02x\n", records[i].nr_channels);
   }
 }
 

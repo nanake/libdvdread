@@ -881,21 +881,21 @@ typedef struct {
 #define VTSI_MAT_SIZE 984U
 
 
+/* AOTT_AOB_ATR, the attribute of one kind of audio in the title set
+ * eight are always stored */
 typedef struct {
-  /* 0x0000 for lpcm or 0x0100 for mlp, DTS seems to be 0x0500 and has different fields*/
-  uint8_t encoding;
-  uint8_t unknown1;
-  /* for stereo 0f 16 bit, 1f 20 bit, 2f 24 bit*/
-  /* f is a placeholder for the nibbles that is used for channel groups*/
-  /* otherwise if its 5.1 channels each nibble represents a channel group (G1, G2),*/
-  uint8_t  bitrate; 
-  /* 8f 44khz, 0f 48khz, 1f 96khz, 2f 192khz*/
-  /* otherwise if its 5.1 channels each nibble represents a channel group (G1, G2)*/
-  uint8_t  sampling_frequency; 
-  /* the channel layout, not a count. 00 1 channel, 01 2 channels,
-   * 11 5.1 channels, and on up to 20 */
-  uint8_t  nr_channels;
-  uint8_t  unknown2;
+  uint8_t encoding;           /* audio coding mode, 0 Linear PCM, 1 Packed PCM
+                                 2 to 6 are reserved for compressed audio, 5 is DTS */
+  uint8_t reserved_1;
+  uint8_t bitrate;            /* the quantization word length and not a bitrate
+                                 high nibble channel group 1, low nibble channel group 2
+                                 0 is 16 bits, 1 is 20 bits, 2 is 24 bits, 0xF when absent */
+  uint8_t sampling_frequency; /* the same nibbles, 0 is 48 kHz, 1 is 96 kHz, 2 is 192 kHz
+                                 8 is 44.1 kHz, 9 is 88.2 kHz, 0xA is 176.4 kHz, 0xF when absent */
+  uint8_t nr_channels;        /* b7-b5 multi channel type, 0 is Type 1
+                                 b4-b0 channel assignment, the layout and not a count
+                                 0 is mono, 1 is stereo, 12 is 5.1 with Lf Rf C LFE Ls Rs, up to 20 */
+  uint8_t reserved_5;
   uint8_t zero[10];
 } ATTRIBUTE_PACKED atsi_record_t;
 #define ATSI_RECORD_SIZE 16U
