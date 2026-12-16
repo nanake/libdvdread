@@ -604,7 +604,8 @@ typedef struct {
   uint8_t  autoplay;        /* when zero the player shows the top menu once the
                                disc is in, otherwise it starts the first track */
   uint32_t audio_sv_ifo_relative_p;
-  uint16_t unknown_1; /* some discs have a value here, undocumented in DVD-Audio specs */
+  uint16_t unknown_1; /* HGR_INF, the four digit key of the hidden group
+                         one BCD digit per nibble, 0000 when the disc has no hidden group */
   uint8_t  zero_4[8];
   uint8_t  vmg_nr_of_title_sets;  /* Number of video titlesets in audio zone. */
   uint8_t  amg_nr_of_title_sets;  /* Number of audio titlesets in audio zone. */
