@@ -945,18 +945,29 @@ typedef struct {
 } ATTRIBUTE_PACKED atsi_mat_t;
 #define ATSI_MAT_SIZE 672U
 
-/* One entry per title. A title holding two audio streams of the same length,
- * a surround and a stereo mix for example, gets a primary and a secondary
- * entry with the same title number, one with the top bit set and one without.
- * The listener picks between them on the player */
+/* One entry per ATS_PGC, the ATS_PGCI_SRP
+ * a title whose PGCs form a block has one entry PGC and the others as alternatives
+ * the blocks differ in audio coding mode or in audio channels, like a stereo and a surround mix
+ * the player picks the one it can play */
 typedef struct {
-  uint8_t  srp_index;         /* 1-based, top bit set marks the primary entry and clear the secondary */
-  uint8_t  srp_flags;         /* varies per entry, purpose not established */
-  uint8_t  audio_encode_mode; /* either 0x00, 0x01 or 0x05, meaning not confirmed */
+  uint8_t  srp_index;         /* b7 entry PGC, b6-b0 ATS_TTN title number from 1 */
+  uint8_t  srp_flags;         /* b7-b6 block mode, zero when the PGC is in no block
+                                 b5-b4 block type, the purpose of the block
+                                 1 differs in audio coding mode, 2 in audio channels, 3 in both
+                                 b3-b0 audio channels, 0 when all audio has two channels or less
+                                 1 when some has more */
+  uint8_t  audio_encode_mode; /* audio coding mode of the PGC */
   uint8_t  reserved;          /* always 0x00 */
   uint32_t offset_record_table; /* byte offset of this title's record from the start of the title table */
 } ATTRIBUTE_PACKED atsi_title_index_t;
 #define ATSI_TITLE_INDEX_SIZE 8U
+
+/* extraction of srp_index and srp_flags */
+#define ATSI_ENTRY_PGC(row)      (((row)->srp_index >> 7) & 1)
+#define ATSI_TTN(row)            ((row)->srp_index & 0x7F)
+#define ATSI_BLOCK_MODE(row)     (((row)->srp_flags >> 6) & 3)
+#define ATSI_BLOCK_TYPE(row)     (((row)->srp_flags >> 4) & 3)
+#define ATSI_AUDIO_CHANNELS(row) ((row)->srp_flags & 0x0F)
 
 /* One per audio program in the title (the ATS_PGI).
  *

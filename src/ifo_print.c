@@ -666,7 +666,11 @@ void ifoPrint_TT(atsi_title_table_t *atsi_title_table){
   printf("Last byte address: %08x\n", atsi_title_table->last_byte_address);
   
   for (int i=0; i< atsi_title_table->nr_titles;i++){
-    printf("Offset of record table for entry %d: %08x\n", i, atsi_title_table->atsi_index_rows[i].offset_record_table);
+    const atsi_title_index_t *row = atsi_title_table->atsi_index_rows + i;
+    printf("Offset of record table for entry %d: %08x\n", i, row->offset_record_table);
+    printf("Entry %d: entry PGC %d, title %d, block mode %d, block type %d, channels %d, coding mode %02x\n",
+           i, ATSI_ENTRY_PGC(row), ATSI_TTN(row), ATSI_BLOCK_MODE(row), ATSI_BLOCK_TYPE(row),
+           ATSI_AUDIO_CHANNELS(row), row->audio_encode_mode);
   }
  
 
