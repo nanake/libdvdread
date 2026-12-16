@@ -611,10 +611,10 @@ typedef struct {
   uint8_t  vmg_nr_of_title_sets;  /* Number of video titlesets in audio zone. */
   uint8_t  amg_nr_of_title_sets;  /* Number of audio titlesets in audio zone. */
   char     provider_identifier[32];
-  uint8_t  unknown_3[8]; /* may be set to zeros */
+  uint8_t  reserved_96[8]; /* reserved */
   uint8_t  zero_5[24];  
   uint32_t amg_end_byte_address;
-  uint8_t  unknown_4[4]; /* may be set to zeros */
+  uint8_t  reserved_132[4]; /* reserved */
   uint8_t  zero_6[56];
   uint32_t amgm_vobs_sa;    /* start sector of the menu AMGM_VOBS; zero without a menu */
   uint32_t att_srpt_sa;     /* start sector of the audio title SRPT */
